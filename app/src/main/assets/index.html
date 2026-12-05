@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251e">
+<title>Le Livre d'Hénoch</title>
+<style>
+body{margin:0;background:#101b17;color:#f5f0df;font-family:Georgia,serif}
+header{background:#203b2d;padding:25px 18px;text-align:center}
+h1{color:#e8c879;font-size:27px}
+header p{color:#d6d0bd}
+nav{display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
+button{background:#31513c;color:white;border:1px solid #bd9c54;padding:11px;border-radius:7px}
+main{padding:18px;max-width:700px;margin:auto}
+h2{color:#e8c879}
+.card{background:#1d2b24;padding:18px;border-radius:10px;margin:12px 0;line-height:1.7}
+select{background:#263c30;color:white;padding:12px;border-radius:7px;width:100%}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>LE LIVRE D'HÉNOCH</h1>
+<p>Les mystères du ciel et les visions anciennes</p>
+<p>Bibliothèque spirituelle et guide d'étude</p>
+</header>
+
+<nav>
+<button onclick="show('accueil')">Accueil</button>
+<button onclick="show('lecture')">Lecture</button>
+<button onclick="show('explication')">Explications</button>
+<button onclick="show('apropos')">À propos</button>
+</nav>
+
+<main>
+<section id="accueil">
+<h2>Bienvenue</h2>
+<div class="card">
+Bienvenue dans le Livre d'Hénoch, une œuvre ancienne de la littérature religieuse juive.
+
+Ce guide propose une découverte de ses visions, de ses récits et de ses enseignements.
+</div>
+<h2>Les cinq grandes parties</h2>
+<div class="card">
+1. Le Livre des Veilleurs (chapitres 1 à 36)<br><br>
+2. Le Livre des Paraboles (37 à 71)<br><br>
+3. Le Livre astronomique (72 à 82)<br><br>
+4. Le Livre des Songes (83 à 90)<br><br>
+5. L'Épître d'Hénoch (91 à 108)
+</div>
+</section>
+
+<section id="lecture" hidden>
+<h2>Choisir un chapitre</h2>
+<select id="chapitre" onchange="lire()"></select>
+<div class="card" id="texte">
+Sélectionne un chapitre pour commencer.
+</div>
+</section>
+
+<section id="explication" hidden>
+<h2>Comprendre le livre</h2>
+<div class="card">
+<strong>Qui est Hénoch ?</strong><br>
+Hénoch est présenté dans la Genèse comme un homme qui marcha avec Dieu. La tradition ancienne lui attribue des révélations célestes.
+</div>
+<div class="card">
+<strong>Les Veilleurs</strong><br>
+Dans le récit, les Veilleurs sont des êtres célestes dont la désobéissance entraîne le désordre sur la terre.
+</div>
+<div class="card">
+<strong>Le jugement</strong><br>
+Le livre développe les thèmes de la justice divine, de la responsabilité et du jugement des actes.
+</div>
+<div class="card">
+<strong>Le Fils de l'homme</strong><br>
+Les visions présentent une figure céleste associée à la justice et au jugement.
+</div>
+</section>
+
+<section id="apropos" hidden>
+<h2>À propos de cette application</h2>
+<div class="card">
+Cette application est un guide de lecture et d'étude du Livre d'Hénoch.
+
+Elle est conçue pour fonctionner hors connexion après installation.
+
+Les explications sont des commentaires de lecture et non le texte original.
+</div>
+</section>
+</main>
+
+<footer>Le Livre d'Hénoch · Édition française d'étude</footer>
+
+<script>
+const select=document.getElementById('chapitre');
+for(let i=1;i<=108;i++){
+let o=document.createElement('option');
+o.value=i;
+o.textContent='Chapitre '+i;
+select.appendChild(o);
+}
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+function lire(){
+let n=Number(select.value);
+let partie=n<=36?'Livre des Veilleurs':
+n<=71?'Livre des Paraboles':
+n<=82?'Livre astronomique':
+n<=90?'Livre des Songes':'Épître d’Hénoch';
+document.getElementById('texte').innerHTML=
+'<h2>Chapitre '+n+'</h2>'+
+'<p><strong>Partie :</strong> '+partie+'</p>'+
+'<p>Ce chapitre appartient à la tradition des révélations attribuées à Hénoch.</p>'+
+'<p><strong>Note d’étude :</strong> Pour comprendre ce passage, il faut le replacer dans son contexte littéraire et spirituel, en distinguant le récit, les visions et les symboles.</p>'+
+'<p><em>Le texte intégral de ce chapitre sera ajouté dans une prochaine étape.</em></p>';
+}
+</script>
+</body>
+</html>
