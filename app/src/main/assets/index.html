@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,21 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17251e">
 <title>Le Livre d'Hénoch</title>
+
 <style>
-body{margin:0;background:#101b17;color:#f5f0df;font-family:Georgia,serif}
-header{background:#203b2d;padding:25px 18px;text-align:center}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101b17;
+ color:#f5f0df;
+ font-family:Georgia,serif;
+ line-height:1.8;
+}
+header{
+ background:#203b2d;
+ padding:28px 16px;
+ text-align:center;
+}
 h1{color:#e8c879;font-size:27px}
 header p{color:#d6d0bd}
-nav{display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
-button{background:#31513c;color:white;border:1px solid #bd9c54;padding:11px;border-radius:7px}
-main{padding:18px;max-width:700px;margin:auto}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:16px 8px;
+}
+button{
+ background:#31513c;
+ color:white;
+ border:1px solid #c5a85a;
+ border-radius:9px;
+ padding:12px;
+ font-size:15px;
+}
+main{
+ padding:20px;
+ max-width:750px;
+ margin:auto;
+}
 h2{color:#e8c879}
-.card{background:#1d2b24;padding:18px;border-radius:10px;margin:12px 0;line-height:1.7}
-select{background:#263c30;color:white;padding:12px;border-radius:7px;width:100%}
-footer{text-align:center;padding:25px;color:#aaa}
+.card{
+ background:#1d2b24;
+ padding:20px;
+ border-radius:14px;
+ margin:18px 0;
+}
+select{
+ width:100%;
+ padding:15px;
+ background:#263c30;
+ color:white;
+ border-radius:9px;
+ font-size:16px;
+}
+.chapter{
+ font-size:17px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>LE LIVRE D'HÉNOCH</h1>
 <p>Les mystères du ciel et les visions anciennes</p>
@@ -28,23 +77,27 @@ footer{text-align:center;padding:25px;color:#aaa}
 </header>
 
 <nav>
-<button onclick="show('accueil')">Accueil</button>
-<button onclick="show('lecture')">Lecture</button>
-<button onclick="show('explication')">Explications</button>
-<button onclick="show('apropos')">À propos</button>
+<button onclick="page('accueil')">Accueil</button>
+<button onclick="page('lecture')">Lecture</button>
+<button onclick="page('explications')">Explications</button>
+<button onclick="page('apropos')">À propos</button>
 </nav>
 
 <main>
+
 <section id="accueil">
 <h2>Bienvenue</h2>
 <div class="card">
-Bienvenue dans le Livre d'Hénoch, une œuvre ancienne de la littérature religieuse juive.
+Bienvenue dans le Livre d'Hénoch, une œuvre ancienne
+de la littérature religieuse juive.
 
-Ce guide propose une découverte de ses visions, de ses récits et de ses enseignements.
+Cette bibliothèque permet de découvrir ses récits,
+ses visions et ses enseignements.
 </div>
+
 <h2>Les cinq grandes parties</h2>
 <div class="card">
-1. Le Livre des Veilleurs (chapitres 1 à 36)<br><br>
+1. Le Livre des Veilleurs (1 à 36)<br><br>
 2. Le Livre des Paraboles (37 à 71)<br><br>
 3. Le Livre astronomique (72 à 82)<br><br>
 4. Le Livre des Songes (83 à 90)<br><br>
@@ -55,70 +108,127 @@ Ce guide propose une découverte de ses visions, de ses récits et de ses enseig
 <section id="lecture" hidden>
 <h2>Choisir un chapitre</h2>
 <select id="chapitre" onchange="lire()"></select>
-<div class="card" id="texte">
-Sélectionne un chapitre pour commencer.
-</div>
+<div class="card chapter" id="texte"></div>
 </section>
 
-<section id="explication" hidden>
-<h2>Comprendre le livre</h2>
+<section id="explications" hidden>
+<h2>Guide d'étude</h2>
 <div class="card">
-<strong>Qui est Hénoch ?</strong><br>
-Hénoch est présenté dans la Genèse comme un homme qui marcha avec Dieu. La tradition ancienne lui attribue des révélations célestes.
-</div>
-<div class="card">
-<strong>Les Veilleurs</strong><br>
-Dans le récit, les Veilleurs sont des êtres célestes dont la désobéissance entraîne le désordre sur la terre.
-</div>
-<div class="card">
-<strong>Le jugement</strong><br>
-Le livre développe les thèmes de la justice divine, de la responsabilité et du jugement des actes.
-</div>
-<div class="card">
-<strong>Le Fils de l'homme</strong><br>
-Les visions présentent une figure céleste associée à la justice et au jugement.
+<h3>Comment étudier le Livre d'Hénoch ?</h3>
+Lis chaque chapitre attentivement.
+
+Observe les personnages, les visions,
+les symboles et les messages spirituels.
+
+Distingue les récits anciens de leur interprétation.
 </div>
 </section>
 
 <section id="apropos" hidden>
-<h2>À propos de cette application</h2>
+<h2>À propos de cette bibliothèque</h2>
 <div class="card">
-Cette application est un guide de lecture et d'étude du Livre d'Hénoch.
+Cette application est une édition française
+originale d'étude du Livre d'Hénoch.
 
-Elle est conçue pour fonctionner hors connexion après installation.
+Les textes de lecture seront présentés sous forme
+d'adaptation moderne, accompagnés d'explications.
 
-Les explications sont des commentaires de lecture et non le texte original.
+Les adaptations ne prétendent pas reproduire
+mot pour mot une traduction biblique publiée.
 </div>
 </section>
+
 </main>
 
-<footer>Le Livre d'Hénoch · Édition française d'étude</footer>
+<footer>
+Le Livre d'Hénoch · Édition française d'étude
+</footer>
 
 <script>
 const select=document.getElementById('chapitre');
 for(let i=1;i<=108;i++){
-let o=document.createElement('option');
-o.value=i;
-o.textContent='Chapitre '+i;
-select.appendChild(o);
+ let o=document.createElement('option');
+ o.value=i;
+ o.textContent='Chapitre '+i;
+ select.appendChild(o);
 }
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
+
+function page(id){
+ document.querySelectorAll('main section').forEach(s=>{
+ s.hidden=true;
+ });
+ document.getElementById(id).hidden=false;
+ if(id==='lecture')lire();
+ window.scrollTo(0,0);
 }
+
+const chapitres={
+1:{
+partie:"Livre des Veilleurs",
+texte:`
+<h2>Chapitre 1 : La vision d'Hénoch</h2>
+<p><b>1.</b> Voici les paroles de bénédiction d'Hénoch.
+Elles annoncent le jugement à venir et la manifestation
+de la puissance divine.</p>
+
+<p><b>2.</b> Hénoch contemple les événements futurs.
+Il reçoit une vision concernant les générations humaines
+et le destin de ceux qui vivent sur la terre.</p>
+
+<p><b>3.</b> Il observe que la création suit un ordre établi.
+Les saisons, les arbres et les éléments témoignent
+de cette organisation.</p>
+
+<p><b>4.</b> Les arbres perdent leurs feuilles pendant
+la saison froide, puis retrouvent leur beauté
+lorsque revient la chaleur.</p>
+
+<p><b>5.</b> Mais les êtres humains sont appelés à vivre
+dans la justice, à respecter la vérité et à ne pas
+oublier leur Créateur.</p>
+
+<p><b>6-9.</b> La vision annonce que les puissances célestes
+et terrestres seront confrontées au jugement divin.
+Les justes recevront une promesse de paix,
+tandis que l'injustice sera dénoncée.</p>
+`,
+explication:`
+<h3>Explication du chapitre 1</h3>
+<p>Ce premier chapitre introduit le thème central
+du livre : le jugement, la justice et l'espérance.</p>
+<p>La création est présentée comme un témoignage
+de l'ordre divin. L'être humain est invité à réfléchir
+à sa conduite et à ses responsabilités.</p>
+<p><b>Message spirituel :</b> la justice et la fidélité
+ont une valeur qui dépasse les apparences du monde.</p>
+`
+}
+};
+
 function lire(){
-let n=Number(select.value);
-let partie=n<=36?'Livre des Veilleurs':
-n<=71?'Livre des Paraboles':
-n<=82?'Livre astronomique':
-n<=90?'Livre des Songes':'Épître d’Hénoch';
-document.getElementById('texte').innerHTML=
-'<h2>Chapitre '+n+'</h2>'+
-'<p><strong>Partie :</strong> '+partie+'</p>'+
-'<p>Ce chapitre appartient à la tradition des révélations attribuées à Hénoch.</p>'+
-'<p><strong>Note d’étude :</strong> Pour comprendre ce passage, il faut le replacer dans son contexte littéraire et spirituel, en distinguant le récit, les visions et les symboles.</p>'+
-'<p><em>Le texte intégral de ce chapitre sera ajouté dans une prochaine étape.</em></p>';
+ let n=Number(select.value);
+ let c=chapitres[n];
+ if(c){
+ document.getElementById('texte').innerHTML=
+ c.texte+c.explication;
+ }else{
+ document.getElementById('texte').innerHTML=
+ '<h2>Chapitre '+n+'</h2>'+
+ '<p>Partie : '+partie(n)+'</p>'+
+ '<p>Le texte de lecture et son explication seront intégrés dans une prochaine mise à jour de cette bibliothèque.</p>';
+ }
 }
+
+function partie(n){
+ if(n<=36)return 'Livre des Veilleurs';
+ if(n<=71)return 'Livre des Paraboles';
+ if(n<=82)return 'Livre astronomique';
+ if(n<=90)return 'Livre des Songes';
+ return "Épître d'Hénoch";
+}
+
+lire();
 </script>
+
 </body>
 </html>
